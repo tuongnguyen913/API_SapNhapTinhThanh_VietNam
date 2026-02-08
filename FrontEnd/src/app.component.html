@@ -1,0 +1,37 @@
+<div class="flex flex-col h-screen overflow-hidden">
+  
+  <!-- Top Navigation/Header -->
+  <div class="flex-shrink-0 z-20 relative">
+    <app-header></app-header>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 overflow-hidden relative container mx-auto p-4 md:p-6 lg:max-w-7xl">
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full">
+      
+      <!-- Left Panel: Province List (Takes full width on mobile, 4 cols on desktop) -->
+      <div class="lg:col-span-4 h-full overflow-hidden flex flex-col">
+        <app-province-list
+          [provinces]="provinces()"
+          [loading]="loadingProvinces()"
+          [selectedId]="selectedProvince()?.id ?? null"
+          (select)="onProvinceSelected($event)"
+        ></app-province-list>
+      </div>
+
+      <!-- Right Panel: Detail View (Takes full width on mobile, 8 cols on desktop) -->
+      <!-- On mobile, this will appear below list. We might want to handle mobile visibility better in a real app, 
+           but for this scope, a stacked layout is fine. -->
+      <div class="lg:col-span-8 h-full overflow-hidden flex flex-col">
+        <app-province-detail
+          [unit]="selectedProvince()"
+          [communes]="currentCommunes()"
+          [loading]="loadingCommunes()"
+        ></app-province-detail>
+      </div>
+      
+    </div>
+
+  </main>
+</div>

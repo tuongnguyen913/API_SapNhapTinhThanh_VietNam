@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Danh sách 3321 Xã/Phường Việt Nam</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-top: 20px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .result pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #333;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .loading {
+            text-align: center;
+            color: #667eea;
+            font-weight: 600;
+            padding: 20px;
+        }
+        
+        .error {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-card h3 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .stat-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .endpoint-list {
+            background: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 10px;
+        }
+        
+        .endpoint-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .endpoint-item:last-child {
+            border-bottom: none;
+        }
+        
+        .method {
+            background: #667eea;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ API Danh sách 3321 Xã/Phường Việt Nam</h1>
+            <p>Hệ thống API tra cứu đơn vị hành chính Việt Nam</p>
+        </div>
+        
+        <div class="content">
+            <!-- Statistics Section -->
+            <div class="section">
+                <h2>📊 Thống kê tổng quan</h2>
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-card">
+                        <h3 id="totalProvinces">-</h3>
+                        <p>Tỉnh/Thành phố</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalDistricts">-</h3>
+                        <p>Quận/Huyện</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalWards">-</h3>
+                        <p>Xã/Phường</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Test Section -->
+            <div class="section">
+                <h2>🚀 Test nhanh</h2>
+                <button class="btn" onclick="testAPI('provinces')">Lấy tất cả tỉnh</button>
+                <button class="btn" onclick="testAPI('provinces/01')">Chi tiết Hà Nội</button>
+                <button class="btn" onclick="testAPI('districts?provinceCode=01')">Quận/Huyện HN</button>
+                <button class="btn" onclick="testAPI('districts/10105')">Chi tiết Q. Hoàn Kiếm</button>
+                <button class="btn" onclick="testAPI('wards?districtCode=10105')">Phường Q. Hoàn Kiếm</button>
+                <button class="btn" onclick="testAPI('statistics')">Thống kê</button>
+            </div>
+            
+            <!-- Province Selector -->
+            <div class="section">
+                <h2>🗺️ Tra cứu theo tỉnh/thành phố</h2>
+                <div class="form-group">
+                    <label for="provinceSelect">Chọn tỉnh/thành phố:</label>
+                    <select id="provinceSelect" onchange="onProvinceChange()">
+                        <option value="">-- Chọn tỉnh/thành phố --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="districtSelect">Chọn quận/huyện:</label>
+                    <select id="districtSelect" onchange="onDistrictChange()">
+                        <option value="">-- Chọn quận/huyện --</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Search Section -->
+            <div class="section">
+                <h2>🔍 Tìm kiếm</h2>
+                <div class="form-group">
+                    <label for="searchInput">Nhập từ khóa:</label>
+                    <input type="text" id="searchInput" placeholder="VD: Hoàn Kiếm, Ba Đình, Hà Nội...">
+                </div>
+                <button class="btn" onclick="searchAll()">Tìm kiếm</button>
+            </div>
+            
+            <!-- API Endpoints -->
+            <div class="section">
+                <h2>📋 API Endpoints</h2>
+                <div class="endpoint-list">
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/provinces
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/provinces/:code
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/districts?provinceCode=01
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/districts/:code
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/wards?provinceCode=01&districtCode=10105
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/wards/:code
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/wards-detail?level=Phường
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/statistics
+                    </div>
+                    <div class="endpoint-item">
+                        <span class="method">GET</span> /api/search?q=keyword
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Result Section -->
+            <div class="section">
+                <h2>📤 Kết quả</h2>
+                <div class="result" id="result">
+                    <p style="text-align: center; color: #999;">Chưa có dữ liệu. Hãy thử các nút test phía trên!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        
+        // Load initial data
+        window.onload = async () => {
+            await loadStatistics();
+            await loadProvinces();
+        };
+        
+        // Load statistics
+        async function loadStatistics() {
+            try {
+                const response = await fetch(`${API_BASE}/statistics`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    document.getElementById('totalProvinces').textContent = data.data.totalProvinces;
+                    document.getElementById('totalDistricts').textContent = data.data.totalDistricts;
+                    document.getElementById('totalWards').textContent = data.data.totalWards;
+                }
+            } catch (error) {
+                console.error('Error loading statistics:', error);
+            }
+        }
+        
+        // Load provinces into select
+        async function loadProvinces() {
+            try {
+                const response = await fetch(`${API_BASE}/provinces`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    const select = document.getElementById('provinceSelect');
+                    data.data.forEach(province => {
+                        const option = document.createElement('option');
+                        option.value = province.code;
+                        option.textContent = province.name;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading provinces:', error);
+            }
+        }
+        
+        // Province change handler
+        async function onProvinceChange() {
+            const provinceCode = document.getElementById('provinceSelect').value;
+            const districtSelect = document.getElementById('districtSelect');
+            
+            // Clear districts
+            districtSelect.innerHTML = '<option value="">-- Chọn quận/huyện --</option>';
+            
+            if (!provinceCode) return;
+            
+            try {
+                showLoading();
+                const response = await fetch(`${API_BASE}/districts?provinceCode=${provinceCode}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    data.data.forEach(district => {
+                        const option = document.createElement('option');
+                        option.value = district.code;
+                        option.textContent = district.name;
+                        districtSelect.appendChild(option);
+                    });
+                }
+                
+                // Show province details
+                const provinceResponse = await fetch(`${API_BASE}/provinces/${provinceCode}`);
+                const provinceData = await provinceResponse.json();
+                displayResult(provinceData);
+            } catch (error) {
+                displayError(error);
+            }
+        }
+        
+        // District change handler
+        async function onDistrictChange() {
+            const districtCode = document.getElementById('districtSelect').value;
+            
+            if (!districtCode) return;
+            
+            try {
+                showLoading();
+                const response = await fetch(`${API_BASE}/districts/${districtCode}`);
+                const data = await response.json();
+                displayResult(data);
+            } catch (error) {
+                displayError(error);
+            }
+        }
+        
+        // Test API
+        async function testAPI(endpoint) {
+            try {
+                showLoading();
+                const response = await fetch(`${API_BASE}/${endpoint}`);
+                const data = await response.json();
+                displayResult(data);
+            } catch (error) {
+                displayError(error);
+            }
+        }
+        
+        // Search all
+        async function searchAll() {
+            const query = document.getElementById('searchInput').value.trim();
+            
+            if (!query) {
+                alert('Vui lòng nhập từ khóa tìm kiếm!');
+                return;
+            }
+            
+            try {
+                showLoading();
+                const response = await fetch(`${API_BASE}/search?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+                displayResult(data);
+            } catch (error) {
+                displayError(error);
+            }
+        }
+        
+        // Display result
+        function displayResult(data) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<pre>${JSON.stringify(data, null, 2)}</pre>`;
+        }
+        
+        // Display error
+        function displayError(error) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="error">❌ Lỗi: ${error.message}</div>`;
+        }
+        
+        // Show loading
+        function showLoading() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<div class="loading">⏳ Đang tải dữ liệu...</div>';
+        }
+    </script>
+</body>
+</html>
